@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440">
+  <title>登录超来电</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --color-brand: #2F5BFF;
+  --color-brand-strong: #1E3FD9;
+  --color-brand-soft: #EEF2FF;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-text-placeholder: #9CA3AF;
+  --color-border: #D9DEE8;
+  --color-surface: #FFFFFF;
+  --color-page: #F5F7FB;
+  --color-danger: #E5484D;
+  --color-danger-soft: #FEF2F2;
+  --color-success: #16A34A;
+  --color-success-soft: #F0FDF4;
+  --color-success-fill: #DCFCE7;
+  --color-track: #F3F5F9;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --shadow-card: 0 12px 40px rgba(30, 42, 90, 0.10);
+  --shadow-handle: 0 2px 6px rgba(30, 42, 90, 0.16);
+  --font: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--color-text-primary);
+  background: var(--color-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.page {
+  display: flex;
+  width: 1440px;
+  height: 900px;
+}
+
+/* —— Left brand panel —— */
+.brand-panel {
+  position: relative;
+  width: 720px;
+  height: 900px;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 56px 72px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco-ring {
+  width: 560px;
+  height: 560px;
+  left: 420px;
+  top: -300px;
+  border-radius: 50%;
+  border: 80px solid rgba(255, 255, 255, 0.12);
+}
+
+.deco-glow {
+  width: 420px;
+  height: 420px;
+  left: 460px;
+  top: 640px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.deco-charger {
+  left: 500px;
+  top: 500px;
+  width: 240px;
+  height: 240px;
+  color: #fff;
+  opacity: 0.12;
+}
+
+.deco-charger svg {
+  width: 240px;
+  height: 240px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.logo,
+.hero,
+.copyright {
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-mark svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.logo-wordmark {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 52px;
+  color: #fff;
+}
+
+.hero-sub {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feature-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  stroke: #fff;
+  fill: none;
+}
+
+.feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 1px;
+}
+
+.feature-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #fff;
+}
+
+.feature-desc {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.copyright {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* —— Right form panel —— */
+.form-panel {
+  width: 720px;
+  height: 900px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: var(--color-page);
+}
+
+.card {
+  width: 440px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 44px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heading h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  color: var(--color-text-primary);
+}
+
+.heading p {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.field-group label,
+.slider-head {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--color-text-primary);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 14px;
+  gap: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.field:focus-within {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(47, 91, 255, 0.12);
+}
+
+.field.is-error,
+.field.is-error:focus-within {
+  border-color: var(--color-danger);
+  box-shadow: none;
+}
+
+.field .leading-icon,
+.field .icon-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  stroke: var(--color-text-placeholder);
+  fill: none;
+  display: block;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--color-text-primary);
+}
+
+.field input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.icon-btn {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-text-placeholder);
+}
+
+.icon-btn:hover svg {
+  stroke: var(--color-text-secondary);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hint {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--color-danger);
+}
+
+.hint.is-visible,
+.field-group.is-error .hint,
+.captcha.is-error .hint {
+  display: flex;
+}
+
+.hint svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: var(--color-danger);
+  fill: none;
+}
+
+/* Slider captcha */
+.captcha {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.slider-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  background: var(--color-track);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.slider-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--color-brand-soft);
+  pointer-events: none;
+}
+
+.slider-label {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.slider-handle {
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  z-index: 2;
+  width: 56px;
+  height: 46px;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: var(--shadow-handle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+
+.slider-handle:active {
+  cursor: grabbing;
+}
+
+.slider-handle svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--color-brand);
+  fill: none;
+  display: block;
+}
+
+.slider-track.is-verified {
+  background: var(--color-success-soft);
+  border-color: var(--color-success);
+}
+
+.slider-track.is-verified .slider-fill {
+  background: var(--color-success-fill);
+}
+
+.slider-track.is-verified .slider-label {
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.slider-track.is-verified .slider-handle {
+  cursor: default;
+}
+
+.slider-track.is-verified .slider-handle svg {
+  stroke: var(--color-success);
+}
+
+.slider-track.is-error {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger);
+}
+
+/* Options row */
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+  user-select: none;
+}
+
+.remember input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.checkbox svg {
+  width: 12px;
+  height: 12px;
+  stroke: #fff;
+  fill: none;
+  display: none;
+}
+
+.remember input:checked + .checkbox {
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.remember input:checked + .checkbox svg {
+  display: block;
+}
+
+.forgot {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--color-brand);
+}
+
+/* Buttons and footer */
+.btn-primary {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-brand);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  background: var(--color-brand-strong);
+}
+
+.btn-primary:active {
+  transform: translateY(0.5px);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.card-footer .muted {
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.card-footer .link {
+  font-weight: 500;
+  color: var(--color-brand);
+}
+
+.legal {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--color-text-placeholder);
+}
+
+/* Reset page extras */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--color-brand);
+}
+
+.back-link svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-brand);
+  fill: none;
+  display: block;
+}
+
+.note {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--color-text-placeholder);
+  text-align: center;
+  width: 100%;
+}
+
+</style>
+</head>
+<body data-page="login">
+<template id="tpl-login">
+  <div class="page">
+    
+    <aside class="brand-panel">
+      <div class="deco deco-ring" aria-hidden="true"></div>
+      <div class="deco deco-glow" aria-hidden="true"></div>
+      <div class="deco deco-charger" aria-hidden="true">
+        <svg width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5"/><path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16"/><path d="M2 21h13"/><path d="M3 7h11"/><path d="m9 11-2 3h3l-2 3"/></svg>
+      </div>
+      <div class="logo">
+        <div class="logo-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#2F5BFF" xmlns="http://www.w3.org/2000/svg"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        </div>
+        <div class="logo-wordmark">超来电</div>
+      </div>
+      <div class="hero">
+        <div class="hero-copy">
+          <h2 class="hero-title">让每一座充电站都高效运营</h2>
+          <p class="hero-sub">设备监控、订单结算与收益分析，一个后台管好全部站点。</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h6l-4 4"/></svg></div>
+            <div class="feature-text">
+              <div class="feature-title">充电桩实时监控</div>
+              <div class="feature-desc">设备在线状态与故障告警，异常秒级可见</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></div>
+            <div class="feature-text">
+              <div class="feature-title">订单与结算对账</div>
+              <div class="feature-desc">充电订单自动归集，分账对账清晰可查</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+            <div class="feature-text">
+              <div class="feature-title">站点收益分析</div>
+              <div class="feature-desc">按站点和时段对比收益，运营调整有据可依</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">© 2026 超来电  保留所有权利</div>
+    </aside>
+
+    <main class="form-panel">
+      <div class="card">
+        <div class="heading">
+          <h1>登录超来电</h1>
+          <p>欢迎回来，请使用企业邮箱登录运营管理后台</p>
+        </div>
+        <form class="form" id="login-form" action="#" method="post" novalidate>
+          <div class="field-group" id="email-group">
+            <label for="email">邮箱</label>
+            <div class="field">
+              <svg class="leading-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input id="email" name="email" type="email" autocomplete="username" placeholder="name@company.com" />
+            </div>
+            <div class="hint"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>邮箱或密码错误，请重新输入</span></div>
+          </div>
+          <div class="field-group" id="password-group">
+            <label for="password">密码</label>
+            <div class="field">
+              <svg class="leading-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" />
+              <button type="button" class="icon-btn" id="toggle-password" aria-label="显示密码">
+                <svg class="icon-eye-off" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+                <svg class="icon-eye hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="hint"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>邮箱或密码错误，请重新输入</span></div>
+          </div>
+          <div class="captcha" id="captcha">
+            <div class="slider-head">人机验证</div>
+            <div class="slider-track">
+              <div class="slider-fill"></div>
+              <span class="slider-label">向右拖动滑块完成验证</span>
+              <div class="slider-handle" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="人机验证滑块" tabindex="0">
+                <svg class="icon-chevrons" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+                <svg class="icon-check hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+            </div>
+            <div class="hint"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>验证未通过，请重新拖动滑块</span></div>
+          </div>
+          <div class="options">
+            <label class="remember">
+              <input type="checkbox" name="remember" checked>
+              <span class="checkbox"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"/></svg></span>
+              记住我
+            </label>
+            <a class="forgot" href="reset.html">忘记密码？</a>
+          </div>
+          <button type="submit" class="btn-primary">登录</button>
+        </form>
+        <div class="card-footer">
+          <span class="muted">还没有账号？</span>
+          <span class="link">联系管理员开通</span>
+        </div>
+      </div>
+      <div class="legal">使用帮助  ·  隐私政策  ·  服务条款</div>
+    </main>
+  </div>
+  
+</template>
+<template id="tpl-reset">
+  <div class="page">
+    
+    <aside class="brand-panel">
+      <div class="deco deco-ring" aria-hidden="true"></div>
+      <div class="deco deco-glow" aria-hidden="true"></div>
+      <div class="deco deco-charger" aria-hidden="true">
+        <svg width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5"/><path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16"/><path d="M2 21h13"/><path d="M3 7h11"/><path d="m9 11-2 3h3l-2 3"/></svg>
+      </div>
+      <div class="logo">
+        <div class="logo-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#2F5BFF" xmlns="http://www.w3.org/2000/svg"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        </div>
+        <div class="logo-wordmark">超来电</div>
+      </div>
+      <div class="hero">
+        <div class="hero-copy">
+          <h2 class="hero-title">让每一座充电站都高效运营</h2>
+          <p class="hero-sub">设备监控、订单结算与收益分析，一个后台管好全部站点。</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="m2 22 3-3"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m18 3-4 4h6l-4 4"/></svg></div>
+            <div class="feature-text">
+              <div class="feature-title">充电桩实时监控</div>
+              <div class="feature-desc">设备在线状态与故障告警，异常秒级可见</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></div>
+            <div class="feature-text">
+              <div class="feature-title">订单与结算对账</div>
+              <div class="feature-desc">充电订单自动归集，分账对账清晰可查</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+            <div class="feature-text">
+              <div class="feature-title">站点收益分析</div>
+              <div class="feature-desc">按站点和时段对比收益，运营调整有据可依</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">© 2026 超来电  保留所有权利</div>
+    </aside>
+
+    <main class="form-panel">
+      <div class="card">
+        <a class="back-link" href="index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          返回登录
+        </a>
+        <div class="heading">
+          <h1>重置密码</h1>
+          <p>输入账号绑定的企业邮箱，我们会发送一封重置密码邮件，链接 30 分钟内有效。</p>
+        </div>
+        <form class="form" id="reset-form" action="#" method="post" novalidate>
+          <div class="field-group" id="email-group">
+            <label for="email">邮箱</label>
+            <div class="field">
+              <svg class="leading-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input id="email" name="email" type="email" autocomplete="username" placeholder="name@company.com" />
+            </div>
+            <div class="hint"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>请输入正确的企业邮箱</span></div>
+          </div>
+          <div class="captcha" id="captcha">
+            <div class="slider-head">人机验证</div>
+            <div class="slider-track">
+              <div class="slider-fill"></div>
+              <span class="slider-label">向右拖动滑块完成验证</span>
+              <div class="slider-handle" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="人机验证滑块" tabindex="0">
+                <svg class="icon-chevrons" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+                <svg class="icon-check hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+            </div>
+            <div class="hint"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>验证未通过，请重新拖动滑块</span></div>
+          </div>
+          <button type="submit" class="btn-primary">发送重置链接</button>
+        </form>
+        <p class="note" id="reset-note">没有收到邮件？请检查垃圾邮件箱，或 60 秒后重新发送</p>
+      </div>
+      <div class="legal">使用帮助  ·  隐私政策  ·  服务条款</div>
+    </main>
+  </div>
+  
+</template>
+<script>
+function __app(){
+(function () {
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function $(sel, root) {
+    return (root || document).querySelector(sel);
+  }
+
+  function initPasswordToggle() {
+    const input = $("#password");
+    const btn = $("#toggle-password");
+    if (!input || !btn) return;
+    const eye = btn.querySelector(".icon-eye");
+    const eyeOff = btn.querySelector(".icon-eye-off");
+    btn.addEventListener("click", function () {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.setAttribute("aria-label", show ? "隐藏密码" : "显示密码");
+      if (eye && eyeOff) {
+        eye.classList.toggle("hidden", !show);
+        eyeOff.classList.toggle("hidden", show);
+      }
+    });
+  }
+
+  function initSlider(captcha) {
+    if (!captcha) return null;
+    const track = captcha.querySelector(".slider-track");
+    const handle = captcha.querySelector(".slider-handle");
+    const fill = captcha.querySelector(".slider-fill");
+    const label = captcha.querySelector(".slider-label");
+    const checkIcon = handle.querySelector(".icon-check");
+    const chevronIcon = handle.querySelector(".icon-chevrons");
+    const HANDLE_W = 56;
+    const state = { verified: false, dragging: false };
+
+    function maxX() {
+      return Math.max(0, track.clientWidth - HANDLE_W - 2);
+    }
+
+    function setX(x) {
+      const max = maxX();
+      x = Math.max(0, Math.min(max, x));
+      handle.style.left = 1 + x + "px";
+      if (fill) fill.style.width = 1 + x + HANDLE_W + "px";
+      return x;
+    }
+
+    function clearError() {
+      captcha.classList.remove("is-error");
+      track.classList.remove("is-error");
+    }
+
+    function complete() {
+      state.verified = true;
+      state.dragging = false;
+      setX(maxX());
+      track.classList.add("is-verified");
+      track.classList.remove("is-error");
+      captcha.classList.remove("is-error");
+      if (label) label.textContent = "验证通过";
+      if (checkIcon) checkIcon.classList.remove("hidden");
+      if (chevronIcon) chevronIcon.classList.add("hidden");
+    }
+
+    function reset() {
+      state.verified = false;
+      state.dragging = false;
+      setX(0);
+      track.classList.remove("is-verified");
+      if (label) label.textContent = "向右拖动滑块完成验证";
+      if (checkIcon) checkIcon.classList.add("hidden");
+      if (chevronIcon) chevronIcon.classList.remove("hidden");
+    }
+
+    function onDown(e) {
+      if (state.verified) return;
+      state.dragging = true;
+      handle.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    }
+
+    function onMove(e) {
+      if (!state.dragging || state.verified) return;
+      const rect = track.getBoundingClientRect();
+      const x = e.clientX - rect.left - HANDLE_W / 2 - 1;
+      const cur = setX(x);
+      if (cur >= maxX() * 0.92) complete();
+    }
+
+    function onUp() {
+      if (!state.dragging) return;
+      state.dragging = false;
+      if (!state.verified) setX(0);
+    }
+
+    handle.addEventListener("pointerdown", onDown);
+    handle.addEventListener("pointermove", onMove);
+    handle.addEventListener("pointerup", onUp);
+    handle.addEventListener("pointercancel", onUp);
+    window.addEventListener("resize", function () {
+      if (state.verified) setX(maxX());
+    });
+
+    return {
+      isVerified: function () { return state.verified; },
+      complete: complete,
+      reset: reset,
+      clearError: clearError,
+      markError: function () {
+        captcha.classList.add("is-error");
+        track.classList.add("is-error");
+        track.classList.remove("is-verified");
+      },
+    };
+  }
+
+  function setFieldError(group, on) {
+    if (!group) return;
+    group.classList.toggle("is-error", on);
+    const field = group.querySelector(".field");
+    const hint = group.querySelector(".hint");
+    if (field) field.classList.toggle("is-error", on);
+    if (hint) hint.classList.toggle("is-visible", on);
+  }
+
+  function initLogin() {
+    const form = $("#login-form");
+    if (!form) return;
+    const emailGroup = $("#email-group");
+    const passwordGroup = $("#password-group");
+    const emailInput = $("#email");
+    const passwordInput = $("#password");
+    const captcha = $("#captcha");
+    const slider = initSlider(captcha);
+
+    function showErrorState(opts) {
+      opts = opts || {};
+      if (opts.fillDemo) {
+        emailInput.value = "zhangwei@chaolaidian.com";
+        passwordInput.value = "xxxxxxxxxx";
+      }
+      const emailField = emailGroup && emailGroup.querySelector(".field");
+      if (emailField) emailField.classList.add("is-error");
+      setFieldError(passwordGroup, true);
+      if (slider) slider.markError();
+    }
+
+    function clearFieldErrors() {
+      setFieldError(emailGroup, false);
+      setFieldError(passwordGroup, false);
+      const emailField = emailGroup && emailGroup.querySelector(".field");
+      if (emailField) emailField.classList.remove("is-error");
+    }
+
+    [emailInput, passwordInput].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener("input", clearFieldErrors);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = (emailInput.value || "").trim();
+      const password = passwordInput.value || "";
+      const mailOk = EMAIL_RE.test(email);
+      const verified = slider && slider.isVerified();
+      if (!mailOk || !password || !verified) {
+        showErrorState();
+        return;
+      }
+      clearFieldErrors();
+    });
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("state") === "error") {
+      showErrorState({ fillDemo: true });
+    }
+  }
+
+  function initReset() {
+    const form = $("#reset-form");
+    if (!form) return;
+    const emailGroup = $("#email-group");
+    const emailInput = $("#email");
+    const captcha = $("#captcha");
+    const slider = initSlider(captcha);
+    const note = $("#reset-note");
+
+    emailInput && emailInput.addEventListener("input", function () {
+      setFieldError(emailGroup, false);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = (emailInput.value || "").trim();
+      const mailOk = EMAIL_RE.test(email);
+      const verified = slider && slider.isVerified();
+      if (!mailOk) setFieldError(emailGroup, true);
+      if (!verified && slider) slider.markError();
+      if (mailOk && verified && note) {
+        note.textContent = "重置链接已发送，请查收邮箱，链接 30 分钟内有效。";
+      }
+    });
+  }
+
+  initPasswordToggle();
+  initLogin();
+  initReset();
+})();
+
+}
+function __go(page){
+  var t=document.getElementById('tpl-'+page);
+  document.body.innerHTML=t.innerHTML;
+  document.body.setAttribute('data-page',page);
+  location.hash=page==='reset'?'reset':'';
+  __app();
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a)return;
+  var h=a.getAttribute('href');
+  if(/reset\.html/.test(h)){e.preventDefault();__go('reset');}
+  else if(/index\.html/.test(h)){e.preventDefault();__go('login');}
+});
+__go(location.hash==='#reset'?'reset':'login');
+</script>
+</body>
+</html>
